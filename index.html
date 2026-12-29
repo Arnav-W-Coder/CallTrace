@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CallTrace · Connection history</title>
+<link rel="stylesheet" href="style.css">
+<header><strong>▥ &nbsp; CallTrace</strong><span id="status">Connecting…</span></header>
+<main>
+<div class="bar"><h1>Connection history</h1>
+<select id="period" aria-label="Time range"><option value="15">15 minutes</option><option value="60">1 hour</option><option value="1440">24 hours</option></select>
+<a id="csv" download="calltrace.csv">Export CSV ↓</a></div>
+<section id="stats"></section>
+<article>
+<div class="bar"><h2>Response time · ms</h2><button id="reset" hidden>Show full range</button></div>
+<canvas aria-label="Response times for gateway, Cloudflare and Google"></canvas>
+<div id="readout">Move over the plot to inspect a sample.</div>
+</article>
+<div class="bar"><h2>Freeze reports</h2><button id="mark" disabled>+ Mark a freeze</button></div>
+<p id="hint"></p>
+<div id="events"></div>
+<footer>Local storage · Seven-day retention · No call audio or video collected</footer>
+</main>
+<script src="ui.js"></script>
+</html>
