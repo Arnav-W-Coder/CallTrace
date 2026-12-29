@@ -1,3 +1,4 @@
+from bisect import bisect_left
 import argparse
 import csv
 import io
@@ -44,7 +45,7 @@ def report(db, now, window, demo):
         values = [r[i] for r in visible]
         stats.append(dict(p95=percentile(values, .95), missing=values.count(None)))
     return dict(rows=visible, stats=stats, demo=demo, now=now,
-                events=[(t, diagnose(rows, t)) for t, in marks])
+                events=[(t, diagnose(rows[bisect_left(rows, (t - 135,)):bisect_left(rows, (t + 1,))], t)) for t, in marks])
 
 
 class Handler(BaseHTTPRequestHandler):
